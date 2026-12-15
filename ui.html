@@ -25,10 +25,10 @@
 </head>
 <body>
   <div class="box">
-    <h2>เข้าสู่ระบบ</h2>
-    <div>ผู้เล่น: <b id="name">-</b></div>
-    <input id="pass" type="password" placeholder="รหัสผ่าน">
-    <button id="btn">เข้าสู่ระบบ</button>
+    <h2>เน€เธเนเธฒเธชเธนเนเธฃเธฐเธเธ</h2>
+    <div>เธเธนเนเน€เธฅเนเธ: <b id="name">-</b></div>
+    <input id="pass" type="password" placeholder="เธฃเธซเธฑเธชเธเนเธฒเธ">
+    <button id="btn">เน€เธเนเธฒเธชเธนเนเธฃเธฐเธเธ</button>
     <div id="msg"></div>
   </div>
 
@@ -37,24 +37,24 @@
   const passEl = document.getElementById("pass");
   const msgEl  = document.getElementById("msg");
 
-  // รับชื่อผู้เล่นจากเซิร์ฟเวอร์ (loginpage:init)
+  // เธฃเธฑเธเธเธทเนเธญเธเธนเนเน€เธฅเนเธเธเธฒเธเน€เธเธดเธฃเนเธเน€เธงเธญเธฃเน (loginpage:init)
   cef.on("loginpage:init", (name) => {
     nameEl.textContent = name;
   });
 
-  // รับผลการ login (1 = สำเร็จ, 0 = ผิด)
+  // เธฃเธฑเธเธเธฅเธเธฒเธฃ login (1 = เธชเธณเน€เธฃเนเธ, 0 = เธเธดเธ”)
   cef.on("loginpage:result", (ok) => {
     if (ok === 1) {
       msgEl.style.color = "#3fb950";
-      msgEl.textContent = "เข้าสู่ระบบสำเร็จ";
+      msgEl.textContent = "เน€เธเนเธฒเธชเธนเนเธฃเธฐเธเธเธชเธณเน€เธฃเนเธ";
     } else {
       msgEl.style.color = "#ff6b6b";
-      msgEl.textContent = "รหัสผ่านไม่ถูกต้อง";
+      msgEl.textContent = "เธฃเธซเธฑเธชเธเนเธฒเธเนเธกเนเธ–เธนเธเธ•เนเธญเธ";
       passEl.value = "";
     }
   });
 
-  // ส่งรหัสผ่านไปให้เซิร์ฟเวอร์ (loginpage:login)
+  // เธชเนเธเธฃเธซเธฑเธชเธเนเธฒเธเนเธเนเธซเนเน€เธเธดเธฃเนเธเน€เธงเธญเธฃเน (loginpage:login)
   function submit() {
     if (!passEl.value) return;
     cef.emit("loginpage:login", passEl.value);
